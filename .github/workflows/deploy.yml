@@ -1,0 +1,29 @@
+name: CI/CD Docker (Robot Account)
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout code
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # 2. Login Docker Hub bằng Robot Account
+      - name: Login Docker Hub (Robot)
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}   # robot username
+          password: ${{ secrets.DOCKER_TOKEN }}      # robot token
+
+      # 3. Build & Push
+      - name: Build and Push Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: trannguyengiabao/springboot-app:latest
