@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    image: tngbao:latest
+    container_name: tngbao
+    ports:
+      - "8080:8080"
